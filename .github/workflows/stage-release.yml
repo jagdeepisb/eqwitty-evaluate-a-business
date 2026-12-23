@@ -1,4 +1,4 @@
-name: Stage the v2.2.2 release
+name: Stage the v2.2.3 release
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: eqwitty-v2.2.2-release
+  group: eqwitty-v2.2.3-release
   cancel-in-progress: false
 jobs:
   accept:
@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: eqwitty-v2.2.2-release-evidence
+          name: eqwitty-v2.2.3-release-evidence
           path: ${{ runner.temp }}/eqwitty-release
       - name: Stage the verified assets for publication
         env:
@@ -33,18 +33,18 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          test -s LICENSE
+          test -s LICENSE.md
           test -s NOTICE.md
-          tag=v2.2.2
+          tag=v2.2.3
           assets="$RUNNER_TEMP/eqwitty-release"
           (cd "$assets" && sha256sum --check SHA256SUMS.txt)
           jq --exit-status --arg commit "$GITHUB_SHA" \
-            '.source_commit == $commit and .release == "2.2.2"' "$assets/release-manifest.json" >/dev/null
+            '.source_commit == $commit and .release == "2.2.3"' "$assets/release-manifest.json" >/dev/null
           if ! current=$(gh release view "$tag" --json targetCommitish,isDraft,assets 2>"$RUNNER_TEMP/release-view-error"); then
             cat "$RUNNER_TEMP/release-view-error"
             grep -qiE 'release not found|HTTP 404' "$RUNNER_TEMP/release-view-error"
             gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Eqwitty Open Diligence Standard $tag" \
-              --notes-file release/v2.2.2/RELEASE-NOTES.md
+              --notes-file release/v2.2.3/RELEASE-NOTES.md
             current=$(gh release view "$tag" --json targetCommitish,isDraft,assets)
           fi
           if jq --exit-status '.isDraft == false' <<< "$current" >/dev/null; then
@@ -87,14 +87,14 @@ jobs:
           gh release view "$tag" --json url,isDraft,targetCommitish,assets \
             --jq '{url,isDraft,targetCommitish,assets:[.assets[].name]}'
 
-      - name: Publish the verified migration of v2.2.2
-        if: github.event_name == 'push' && github.repository == 'jagdeepisb/eqwitty-evaluate-a-business' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish eqwitty-evaluate-a-business v2.2.2 after validation'
+      - name: Publish the verified release of v2.2.3
+        if: github.event_name == 'push' && github.repository == 'jagdeepisb/eqwitty-evaluate-a-business' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Publish eqwitty-evaluate-a-business v2.2.3 after validation'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh release view v2.2.2 --json targetCommitish,isDraft,assets |
+          gh release view v2.2.3 --json targetCommitish,isDraft,assets |
             jq -e --arg rev "$GITHUB_SHA" '.targetCommitish == $rev and .isDraft and (.assets | length == 3)'
           test "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          gh release edit v2.2.2 --draft=false --latest
+          gh release edit v2.2.3 --draft=false --latest

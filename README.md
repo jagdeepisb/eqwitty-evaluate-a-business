@@ -10,7 +10,7 @@
 
 Use this standard to assess a private company from a pitch deck, financial records or public sources. It connects each conclusion to evidence, calculates the financial measures the inputs support and identifies the records needed for the next decision. Eqwitty maintains the standard and a separate [hosted platform](https://tryeqwitty.com).
 
-[Evaluation prompt](prompts/evaluate.md) · [Published release](https://github.com/jagdeepisb/eqwitty-evaluate-a-business/releases/latest) · [Code license](LICENSE) · [Methodology license](NOTICE.md)
+[Evaluation prompt](prompts/evaluate.md) · [Published release](https://github.com/jagdeepisb/eqwitty-evaluate-a-business/releases/latest) · [Licensing](LICENSE.md)
 
 ## Start an assessment
 
@@ -58,7 +58,7 @@ The [report kit](report-kit/README.md) contains synthetic regression fixtures an
 | Analytical contract | [Analytical bundle schema](schemas/analysis-bundle-v1.4.json) · [Validator and report bridge](analysis-kit/README.md) |
 | Structured reporting | [Report specification](report-spec.md) · [Offline renderer](report-kit/README.md) |
 | Benchmarks | [Synthetic benchmarks](benchmarks/README.md) · [Cross-agent acceptance rubric](benchmarks/acceptance-rubric.md) |
-| Release | [Release conformance](release/v2.2.2/README.md) · [Compatibility and migration](release/COMPATIBILITY.md) · [Change history](CHANGELOG.md) |
+| Release | [Release conformance](release/v2.2.3/README.md) · [Compatibility and migration](release/COMPATIBILITY.md) · [Change history](CHANGELOG.md) |
 
 ## What has been tested
 
@@ -80,11 +80,13 @@ The renderer bundles its licensed fonts. Install the platform dependencies in th
 
 Recompute the stored v1.5 pilot results offline with `python analysis-kit/benchmark.py`. The pilot uses the existing v1.4 analytical contract.
 
-## Governance and licensing
+## Licensing
 
-MIT covers the original code. CC BY 4.0 covers the original methodology. Third-party materials and brand rights are subject to the applicable notices.
+Original methodology, educational content, prompts and instructional templates use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Original code, scripts and automated tests use [MIT](LICENSES/MIT.txt). All rights reserved for Eqwitty branding, logos and visual identity. Fonts and other third-party material retain their own terms.
 
-[Licensing and attribution](NOTICE.md) · [Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md)
+See the [licensing guide](LICENSE.md) for attribution and mixed files, and [notices](NOTICE.md) for credits and third-party rights.
+
+[Contributing](CONTRIBUTING.md) · [Governance](GOVERNANCE.md)
 
 ---
 
