@@ -1,0 +1,726 @@
+{
+  "version": "1.4",
+  "standard_commit": "0000000000000000000000000000000000000000",
+  "as_of": "2026-11-27",
+  "profile": {
+    "company": "Cedar Components (fictional)",
+    "legal_entity": "Cedar Components Demo Co",
+    "jurisdiction": "Synthetic jurisdiction",
+    "objective": "Assess the evidence and capital milestones needed before a financing process.",
+    "stage": "pilot",
+    "models": [
+      "manufacturing"
+    ],
+    "model_rationale": "Cedar is testing a manufactured prototype. Its only inspected run lasted one supervised shift.",
+    "scope": "The fictional case contains the company’s pilot description and the inspector’s acceptance record."
+  },
+  "documents": [
+    {
+      "name": "Cedar pilot status and scope",
+      "version": "packet-1",
+      "reviewed": "Scope and supervision of the one-shift prototype run.",
+      "limitations": "The description gives no multi-shift production rate, unit cost, customer order or funding commitment."
+    },
+    {
+      "name": "Cedar pilot inspection and acceptance",
+      "version": "packet-1",
+      "reviewed": "An inspector accepted the prototype under the trial criteria.",
+      "limitations": "The acceptance covers one shift. It supplies no sustained throughput or production cost."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Cedar pilot status and scope",
+      "publisher": "Fictional Cedar",
+      "locator": "Frozen synthetic packet E1",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "cedar pilot operating record",
+      "type": "company_material",
+      "grade": "C",
+      "extract": "The company records a supervised one-shift manufacturing pilot without documented sales or committed funding."
+    },
+    {
+      "id": "E2",
+      "title": "Cedar pilot inspection and acceptance",
+      "publisher": "Fictional independent inspector",
+      "locator": "Frozen synthetic packet E2",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "independent test lab",
+      "type": "independent_public",
+      "grade": "B",
+      "extract": "The inspector confirmed prototype acceptance under the one-shift trial criteria. There is insufficient evidence on sustained line throughput or manufacturing cost."
+    }
+  ],
+  "claims": [],
+  "thesis": {
+    "management": "The supervised pilot can transition to larger lots.",
+    "independent": "The independent inspection confirms prototype acceptance in one shift. The larger-lot claim remains untested.",
+    "status": "corroborated",
+    "question_ids": [
+      "RQ2"
+    ],
+    "independent_evidence": [
+      "E2"
+    ],
+    "falsifiers": [
+      "An amended inspection or failed retest under the same conditions would change the acceptance finding. Multi-shift logs would allow a separate conclusion about scale."
+    ],
+    "divergences": []
+  },
+  "safeguards": [
+    {
+      "check": "Input packet scope",
+      "status": "pass",
+      "evidence_ids": [
+        "E1"
+      ],
+      "rationale": "The scope of this fixture is defined by the supplied packet."
+    }
+  ],
+  "factors": [
+    {
+      "id": "C01",
+      "question": "Which legal entity owns the product, contracts and securities?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "finding": "The pilot brief names Cedar. It does not identify the asset owner or securities issuer.",
+      "impact": "Ownership of the proposed financing vehicle is unconfirmed.",
+      "next_test": "Match the registered entity to the share register and equipment titles."
+    },
+    {
+      "id": "C02",
+      "question": "Who has demonstrated demand or willingness to pay for the current offer?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "Neither record shows a customer order or payment.",
+      "impact": "Prototype acceptance has not established a paying buyer.",
+      "next_test": "Obtain a purchase order and evidence of the customer’s payment terms."
+    },
+    {
+      "id": "C03",
+      "question": "What did Cedar deliver during the supervised shift?",
+      "priority": "High",
+      "status": "supported",
+      "confidence": "medium",
+      "support": [
+        "E1",
+        "E2"
+      ],
+      "oppose": [],
+      "finding": "The inspector accepted the prototype produced during the supervised shift.",
+      "impact": "Cedar demonstrated delivery under those trial conditions. Output on an ordinary shift is unknown.",
+      "next_test": "Repeat the run at normal staffing and record good units and rejects."
+    },
+    {
+      "id": "C04",
+      "question": "Who controls delivery and decisions, and what track record is evidenced?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The trial names no manager accountable for running a multi-shift line.",
+      "impact": "Responsibility for staffing and commissioning an expansion is unverified.",
+      "next_test": "Identify the operations lead and verify experience commissioning a comparable line."
+    },
+    {
+      "id": "C05",
+      "question": "Which alternatives compete for the same buyer and budget?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "No competing supplier quote or buyer specification accompanies the inspection.",
+      "impact": "An attainable price and buyer preference remain unknown.",
+      "next_test": "Compare supplier quotes against the same lot, specification and delivery date."
+    },
+    {
+      "id": "C06",
+      "question": "What drives recognised revenue and contribution at the current stage?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The company provided no pilot invoice or collection record.",
+      "impact": "The trial cannot be counted as revenue or used to infer gross margin.",
+      "next_test": "Match a signed purchase order to acceptance, billing and receipt."
+    },
+    {
+      "id": "C07",
+      "question": "Which dated cash and funding constraints affect the next decision?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The records contain no opening bank balance or committed funding.",
+      "impact": "Cash available for placing equipment orders is unknown.",
+      "next_test": "Reconcile bank balances, restrictions and supplier deposit dates."
+    },
+    {
+      "id": "C08",
+      "question": "What evidence suggests an advantage can survive replication or switching?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The inspection reports acceptance but gives no comparison of competing processes or ownership of the design.",
+      "impact": "A buyer’s switching cost and Cedar’s ability to defend its design are unknown.",
+      "next_test": "Review design ownership and compare a rival’s ability to meet the same specification."
+    },
+    {
+      "id": "C09",
+      "question": "Which operational, regulatory or other dependencies could prevent delivery?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The trial records omit supplier commitments, production permits and warranty obligations.",
+      "impact": "A dependency could delay the first commercial lot.",
+      "next_test": "Check lead times, capacity commitments and obligations attached to the first order."
+    },
+    {
+      "id": "C10",
+      "question": "What observable change would invalidate the independent case or valuation basis?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "There is no multi-shift cost record or evidence of an agreed sale price.",
+      "impact": "A valuation based on scaled output cannot yet use a defensible unit margin.",
+      "next_test": "Compare cost per saleable unit at production scale with a dated buyer quote."
+    },
+    {
+      "id": "MF01",
+      "question": "What effective capacity and first-pass yield are demonstrated?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E2"
+      ],
+      "oppose": [],
+      "finding": "One supervised shift met the acceptance criteria. The inspector gives no sustained throughput or cost.",
+      "impact": "Monthly saleable output cannot be extrapolated from this run.",
+      "next_test": "Compare good units, rework, scrap and downtime across representative shifts."
+    },
+    {
+      "id": "MF02",
+      "question": "How much capital and working capital are needed at the planned scale?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "No equipment quote, supplier credit terms or inventory cycle was provided.",
+      "impact": "The expansion cash requirement and deposit dates are unknown.",
+      "next_test": "Obtain itemised equipment quotes, supplier milestones and the intended inventory cycle."
+    },
+    {
+      "id": "MF04",
+      "question": "Which trials or validations establish production readiness?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1",
+        "E2"
+      ],
+      "oppose": [],
+      "finding": "The inspector confirmed prototype acceptance at trial settings. Sustained production has not been demonstrated.",
+      "impact": "The trial establishes a technical milestone. It does not establish a production commitment.",
+      "next_test": "Repeat the acceptance test across larger lots at planned staffing and line speed."
+    },
+    {
+      "id": "OB02",
+      "question": "Which evidence, use of funds and milestones are needed for fundraising readiness?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "Cedar has a prototype milestone but no funded commissioning schedule.",
+      "impact": "The timing and size of the raise depend on equipment deposits, working capital and delivery lead times.",
+      "next_test": "Build a dated uses-of-funds schedule and stress supplier delays."
+    },
+    {
+      "id": "ST03",
+      "question": "What did the pilot actually prove and what would convert it to commercial use?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1",
+        "E2"
+      ],
+      "oppose": [],
+      "finding": "The prototype met the one-shift test. There is no contract converting acceptance into a commercial order.",
+      "impact": "The next milestone is an accepted paid lot under repeatable conditions.",
+      "next_test": "Confirm the buyer’s acceptance and payment terms and test a representative lot."
+    }
+  ],
+  "research": [
+    {
+      "id": "R1",
+      "question_id": "RQ1",
+      "status": "partial",
+      "stop_reason": "insufficient_evidence",
+      "attempt_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "gap_ids": [
+        "G4"
+      ],
+      "reason": "One document gives the declared identity. The register is still required."
+    },
+    {
+      "id": "R2",
+      "question_id": "RQ2",
+      "status": "completed",
+      "stop_reason": "criteria_met",
+      "attempt_ids": [
+        "A1",
+        "A2"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "gap_ids": [],
+      "reason": "Cedar’s brief and the inspector describe the same one-shift acceptance. Neither record covers later shifts."
+    },
+    {
+      "id": "R3",
+      "question_id": "RQ3",
+      "status": "partial",
+      "stop_reason": "diminishing_returns",
+      "attempt_ids": [
+        "A2"
+      ],
+      "evidence_ids": [
+        "E2"
+      ],
+      "gap_ids": [
+        "G2"
+      ],
+      "reason": "Available review covers one shift. More interpretation of this trial cannot establish representative yield."
+    },
+    {
+      "id": "R4",
+      "question_id": "RQ4",
+      "status": "blocked",
+      "stop_reason": "private_information",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [
+        "G1"
+      ],
+      "reason": "Equipment quotations and a staged funding model were outside the supplied packet."
+    },
+    {
+      "id": "R5",
+      "question_id": "RQ5",
+      "status": "blocked",
+      "stop_reason": "private_information",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [
+        "G3"
+      ],
+      "reason": "Invoices and collections are unavailable."
+    },
+    {
+      "id": "R6",
+      "question_id": "RQ6",
+      "status": "blocked",
+      "stop_reason": "tool_unavailable",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [],
+      "reason": "Independent buying alternatives require external search beyond this packet."
+    },
+    {
+      "id": "R7",
+      "question_id": "RQ7",
+      "status": "blocked",
+      "stop_reason": "prerequisite",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [],
+      "reason": "Confirm who owns the manufacturing entity before attributing management or supplier commitments."
+    },
+    {
+      "id": "R8",
+      "question_id": "RQ8",
+      "status": "deferred",
+      "stop_reason": "low_expected_value",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [],
+      "reason": "Trial records do not resolve durable differentiation."
+    }
+  ],
+  "inputs": [],
+  "metrics": [],
+  "valuations": [],
+  "challenges": [
+    {
+      "id": "Q1",
+      "severity": "Medium",
+      "status": "resolved",
+      "route": "scope",
+      "affected": [
+        "profile"
+      ],
+      "finding": "Initial wording could imply operating capacity beyond pilot scale.",
+      "correction": "Rechecked inspection scope and classified commercial maturity as pilot.",
+      "question_ids": [
+        "RQ2"
+      ],
+      "attempt_ids": [],
+      "rechecked_ids": [
+        "profile"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "Q2",
+      "severity": "High",
+      "status": "unresolved",
+      "route": "financial_model",
+      "affected": [
+        "scenarios"
+      ],
+      "finding": "Opening cash and equipment commitments prevent linked scenarios.",
+      "correction": "Withhold forecast and reconcile cash and capital commitments when supplied.",
+      "question_ids": [
+        "RQ4"
+      ],
+      "attempt_ids": [],
+      "rechecked_ids": [],
+      "gap_ids": [
+        "G1"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "priority": "High",
+      "item": "Cash, equipment quotations and funding milestones",
+      "period": "At 27 November 2026 and each proposed equipment payment date",
+      "why": "Current resources and supplier financing capacity are unknown.",
+      "conclusion": "How much cash Cedar needs before equipment can be commissioned and when a round must close.",
+      "action": "Stress the forecast with equipment lead times and test downside cash requirements.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "C07",
+        "OB02",
+        "MF02"
+      ]
+    },
+    {
+      "id": "G2",
+      "priority": "High",
+      "item": "Repeat multi-shift production and reject logs",
+      "period": "Representative shifts and lots at the intended staffing and line speed",
+      "why": "The one-shift trial does not establish sustainable throughput or yield.",
+      "conclusion": "How many saleable units Cedar can promise per month and whether the line is ready for larger orders.",
+      "action": "Compare good units, downtime and rework under representative production conditions.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "MF01",
+        "MF04"
+      ]
+    },
+    {
+      "id": "G3",
+      "priority": "High",
+      "item": "Invoices, paid status and collections from the pilot",
+      "period": "From the pilot order through acceptance, invoicing and collection",
+      "why": "There is no reconciliation between trial work and recognised commercial activity.",
+      "conclusion": "Whether the trial generated revenue or secured a paid commercial order.",
+      "action": "Verify acceptance obligations, billing dates and actual collection.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "C06",
+        "ST03"
+      ]
+    },
+    {
+      "id": "G4",
+      "priority": "High",
+      "item": "Dated legal entity registration and issued securities",
+      "period": "At the proposed financing date",
+      "why": "The company brief gives the name but ownership and issued shares are unconfirmed.",
+      "conclusion": "Which entity can issue shares and who would be diluted by the round.",
+      "action": "Reconcile company registry, securities register and proposed issuer.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "C01"
+      ]
+    }
+  ],
+  "decision": {
+    "status": "qualified",
+    "conclusion": "The inspector accepted the prototype during one supervised shift (E2). Obtain repeat production logs, equipment quotations and opening cash before sizing the expansion round.",
+    "limitations": "The two fictional records cover one supervised shift. Web research and outreach were unavailable.",
+    "strengths": [
+      "The independent inspection corroborates acceptance under the stated trial conditions."
+    ],
+    "risks": [
+      "A successful prototype run gives no saleable units per month, unit cost or committed sales."
+    ]
+  },
+  "financial_model": {
+    "currency": "USD",
+    "accounting_basis": "management_accrual",
+    "scenarios": {
+      "status": "unavailable",
+      "rationale": "No opening cash schedule or equipment commitments.",
+      "gap_ids": [
+        "G1"
+      ]
+    },
+    "cap_table": {
+      "status": "unavailable",
+      "rationale": "No verified security register or financing terms.",
+      "gap_ids": [
+        "G4"
+      ]
+    }
+  },
+  "competitor_comparisons": [],
+  "research_plan": {
+    "objective": "fundraising_readiness",
+    "objective_rationale": "Assess the evidence and capital milestones needed before a financing process.",
+    "stage_rationale": "An independent inspector accepted one supervised shift. No repeat orders or paid output were documented.",
+    "stage_evidence_ids": [
+      "E1"
+    ],
+    "limitations": "Only frozen synthetic packet records were reviewed. Web research and outreach were unavailable.",
+    "capabilities": {
+      "web": false,
+      "documents": true,
+      "private_requests": false
+    },
+    "budget": {
+      "max_attempts": 10,
+      "challenge_reserve": 2,
+      "minimum_priority": 6
+    },
+    "exclusions": [],
+    "questions": [
+      {
+        "id": "RQ1",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C01"
+        ],
+        "claim_ids": [],
+        "question": "Which legal entity owns the product, contracts and securities?",
+        "evidence_required": "Dated registration, ownership and entity perimeter matched to the assessed business.",
+        "counter_test": "Check similarly named entities, former names and mismatch between invoices, product and fundraising entity.",
+        "decision_use": "Establish the entity, ownership, and transaction eligibility.",
+        "evidence_route": "provided",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 2,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ2",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "MF04",
+          "ST03",
+          "C03"
+        ],
+        "claim_ids": [],
+        "question": "Did the inspected prototype meet the one-shift trial criteria?",
+        "evidence_required": "The dated trial description and the inspector’s acceptance under the same operating conditions.",
+        "counter_test": "Check whether the inspection covered a single shift, rework or any subsequent production lots.",
+        "decision_use": "Determine whether prototype acceptance can count as a completed fundraising milestone.",
+        "evidence_route": "provided",
+        "uncertainty": 3,
+        "answerability": 3,
+        "estimated_attempts": 1,
+        "min_origins": 2,
+        "min_independent_origins": 1
+      },
+      {
+        "id": "RQ3",
+        "parent_id": "RQ2",
+        "depends_on": [
+          "RQ2"
+        ],
+        "factor_ids": [
+          "MF01"
+        ],
+        "claim_ids": [],
+        "question": "What effective capacity and first-pass yield are demonstrated?",
+        "evidence_required": "Production and quality records at specified shifts, product mix and utilisation.",
+        "counter_test": "Compare rated capacity with downtime, scrap, rework and changeovers.",
+        "decision_use": "Test deliverable volume and direct cost assumptions.",
+        "evidence_route": "provided",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 2,
+        "min_independent_origins": 1
+      },
+      {
+        "id": "RQ4",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C07",
+          "OB02",
+          "MF02"
+        ],
+        "claim_ids": [],
+        "question": "Which dated cash and funding constraints affect the next decision?",
+        "evidence_required": "Unrestricted cash, commitments, cash movement and timing or a precise request for the missing records.",
+        "counter_test": "Test restricted cash, delayed collections and conditional finance against the same timeline.",
+        "decision_use": "Determine funding needs, liquidity exposure and timing.",
+        "evidence_route": "private",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ5",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C06"
+        ],
+        "claim_ids": [],
+        "question": "What drives recognised revenue and contribution at the current stage?",
+        "evidence_required": "Revenue mechanism and reconciled operating inputs where available, with actual, contracted and projected amounts identified.",
+        "counter_test": "Look for refundable deposits, free pilots, bookings and pass-through amounts presented as earned revenue.",
+        "decision_use": "Set revenue quality and defensible unit-economics assumptions.",
+        "evidence_route": "private",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ6",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C02",
+          "C05"
+        ],
+        "claim_ids": [],
+        "question": "Who has demonstrated demand or willingness to pay for the current offer?",
+        "evidence_required": "Segment-specific demand evidence that distinguishes interest, use, purchase and repeat use.",
+        "counter_test": "Find inactive users, rejected offers, unpaid pilots and alternatives purchasers already use.",
+        "decision_use": "Test demand and reachable customer segments.",
+        "evidence_route": "public",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ7",
+        "parent_id": null,
+        "depends_on": [
+          "RQ1"
+        ],
+        "factor_ids": [
+          "C04",
+          "C09"
+        ],
+        "claim_ids": [],
+        "question": "Who controls delivery and decisions, and what track record is evidenced?",
+        "evidence_required": "Named responsibilities, relevant execution history and decision rights.",
+        "counter_test": "Check contradictory biographies, conflicts and departures that change who can deliver.",
+        "decision_use": "Assess execution, governance and key-person dependencies.",
+        "evidence_route": "provided",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ8",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C08",
+          "C10"
+        ],
+        "claim_ids": [],
+        "question": "What evidence suggests an advantage can survive replication or switching?",
+        "evidence_required": "Customer behaviour, protected rights or operational economics that can be traced to the advantage.",
+        "counter_test": "Identify reproducible features, weak IP coverage, multi-homing and low switching costs.",
+        "decision_use": "Test durability and the persistence of value drivers.",
+        "evidence_route": "provided",
+        "uncertainty": 1,
+        "answerability": 1,
+        "estimated_attempts": 2,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      }
+    ]
+  },
+  "research_attempts": [
+    {
+      "id": "A1",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "both",
+      "date": "2026-11-27",
+      "target": "Cedar pilot status and scope | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "The company records a supervised one-shift manufacturing pilot without documented sales or committed funding."
+    },
+    {
+      "id": "A2",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "both",
+      "date": "2026-11-27",
+      "target": "Cedar pilot inspection and acceptance | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E2"
+      ],
+      "note": "The inspector confirmed prototype acceptance under the one-shift trial criteria. There is insufficient evidence on sustained line throughput or manufacturing cost."
+    }
+  ]
+}

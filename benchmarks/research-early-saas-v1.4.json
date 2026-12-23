@@ -1,0 +1,916 @@
+{
+  "version": "1.4",
+  "standard_commit": "0000000000000000000000000000000000000000",
+  "as_of": "2026-11-27",
+  "profile": {
+    "company": "Juniper Workflows (fictional)",
+    "legal_entity": "Juniper Workflows Demo Co",
+    "jurisdiction": "Synthetic jurisdiction",
+    "objective": "Determine which sales figures can support a valuation and which contracts and cash records are still needed.",
+    "stage": "early_revenue",
+    "models": [
+      "saas"
+    ],
+    "model_rationale": "Juniper bills for subscriptions. Two accounts have paid. The records do not identify how much each has committed to renew.",
+    "scope": "The fictional case includes a sales ledger, a registration extract and three pricing records."
+  },
+  "documents": [
+    {
+      "name": "Juniper subscription and cost ledger",
+      "version": "packet-1",
+      "reviewed": "Two paying accounts, annual revenue of USD 100,000 and direct costs of USD 40,000.",
+      "limitations": "The ledger does not separate recurring fees from other charges or state the renewal terms."
+    },
+    {
+      "name": "Juniper registration extract",
+      "version": "packet-1",
+      "reviewed": "Registered name of the operating company.",
+      "limitations": "The extract does not identify the owners of the software, customer contracts or other operating assets."
+    },
+    {
+      "name": "Juniper introductory pricing release",
+      "version": "packet-1",
+      "reviewed": "The company advertised a USD 40 entry price.",
+      "limitations": "The release omits the offer end date and what the entry tier includes."
+    },
+    {
+      "name": "Independent review of entry subscription offers",
+      "version": "packet-1",
+      "reviewed": "An independent analyst recorded a USD 55 entry offer.",
+      "limitations": "The offer dates and package differ from the USD 40 release, preventing a like-for-like comparison."
+    },
+    {
+      "name": "Reprint of Juniper introductory terms",
+      "version": "packet-1",
+      "reviewed": "The publisher reproduced the company’s USD 40 offer.",
+      "limitations": "The reprint traces to the same company release and adds no independent price observation."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Juniper subscription and cost ledger",
+      "publisher": "Fictional Juniper",
+      "locator": "Frozen synthetic packet E1",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "juniper accounting",
+      "type": "company_material",
+      "grade": "C",
+      "extract": "Dated invoices and collection records identify two paid subscription users. The synthetic year to cut-off reports revenue of USD 100,000 and COGS of USD 40,000."
+    },
+    {
+      "id": "E2",
+      "title": "Juniper registration extract",
+      "publisher": "Fictional company registry",
+      "locator": "Frozen synthetic packet E2",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "registration authority",
+      "type": "authoritative_record",
+      "grade": "A",
+      "extract": "The registration extract identifies Juniper Workflows Demo Co and the registered name."
+    },
+    {
+      "id": "E3",
+      "title": "Juniper introductory pricing release",
+      "publisher": "Fictional Juniper",
+      "locator": "Frozen synthetic packet E3",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "Juniper price release",
+      "type": "company_public",
+      "grade": "C",
+      "extract": "The preserved release gives a USD 40 entry price, without tier scope or offer end date."
+    },
+    {
+      "id": "E4",
+      "title": "Independent review of entry subscription offers",
+      "publisher": "Fictional analyst",
+      "locator": "Frozen synthetic packet E4",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "independent offer comparison",
+      "type": "independent_public",
+      "grade": "B",
+      "extract": "The analyst's captured offer lists a USD 55 entry price. The package terms and offer dates differ."
+    },
+    {
+      "id": "E5",
+      "title": "Reprint of Juniper introductory terms",
+      "publisher": "Fictional channel newsletter",
+      "locator": "Frozen synthetic packet E5",
+      "url": null,
+      "accessed": "2026-11-27",
+      "origin": "  JUNIPER   PRICE RELEASE ",
+      "type": "company_public",
+      "grade": "C",
+      "extract": "This reprint quotes the same USD 40 company release verbatim."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "The accounting packet reports USD 100,000 in recognised revenue.",
+      "kind": "historical",
+      "status": "reported",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "rationale": "Company-origin ledger, pending independent reconciliation."
+    },
+    {
+      "id": "C2",
+      "statement": "The entry price is USD 40 per month.",
+      "kind": "historical",
+      "status": "disputed",
+      "support": [
+        "E3",
+        "E5"
+      ],
+      "oppose": [
+        "E4"
+      ],
+      "rationale": "Tiers and effective dates mismatch, so the exact comparable price remains unresolved."
+    }
+  ],
+  "thesis": {
+    "management": "Subscription demand should translate into a predictable recurring-revenue business.",
+    "independent": "Two paid accounts establish initial demand. Their recurring contract value, renewals and Juniper’s cash balance are unknown.",
+    "status": "provisional",
+    "question_ids": [
+      "RQ1",
+      "RQ2",
+      "RQ3"
+    ],
+    "independent_evidence": [
+      "E1",
+      "E4"
+    ],
+    "falsifiers": [
+      "Independently reconciled paid cohorts that show stable renewal and collectible, comparable prices."
+    ],
+    "divergences": [
+      {
+        "claim_ids": [
+          "C2"
+        ],
+        "finding": "The captured price lists disagree.",
+        "impact": "Withhold a matched entry price and any peer inference that depends on it."
+      }
+    ]
+  },
+  "safeguards": [
+    {
+      "check": "Input packet scope",
+      "status": "pass",
+      "evidence_ids": [
+        "E1"
+      ],
+      "rationale": "The scope of this fixture is defined by the supplied packet."
+    }
+  ],
+  "factors": [
+    {
+      "id": "C01",
+      "question": "Which legal entity owns the product, contracts and securities?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E2"
+      ],
+      "oppose": [],
+      "finding": "The registry identifies Juniper Workflows Demo Co. The extract says nothing about software title, contracting parties or issued shares.",
+      "impact": "A valuation could be assigned to an entity that does not hold the operating rights.",
+      "next_test": "Match signed customer contracts and IP assignments to the issuer and reconcile its share register."
+    },
+    {
+      "id": "C02",
+      "question": "Who has demonstrated demand or willingness to pay for the current offer?",
+      "priority": "Medium",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "finding": "The ledger identifies two paying accounts. Their use and renewals are undocumented.",
+      "impact": "Those payments establish initial demand from two buyers. Wider adoption is unknown.",
+      "next_test": "Review dated usage and renewal decisions for each account."
+    },
+    {
+      "id": "C03",
+      "question": "What can the team deliver at the evidenced stage?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The invoices identify no feature delivered or accepted by a customer.",
+      "impact": "Revenue alone cannot establish what Juniper can deliver repeatedly.",
+      "next_test": "Match an invoice to the product version, delivery record and customer acceptance."
+    },
+    {
+      "id": "C04",
+      "question": "Who controls delivery and decisions, and what track record is evidenced?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "None of the five documents identifies who leads sales, product delivery or finance.",
+      "impact": "A handover or key-person dependency cannot be evaluated.",
+      "next_test": "Request role histories and a reference for a prior delivery."
+    },
+    {
+      "id": "C05",
+      "question": "Which alternatives compete for the same buyer and budget?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E3",
+        "E5"
+      ],
+      "oppose": [
+        "E4"
+      ],
+      "finding": "Juniper lists USD 40 per month. An independent review lists USD 55 under different terms. The newsletter repeats Juniper’s release.",
+      "impact": "The two figures cannot establish a like-for-like starting price.",
+      "next_test": "Align offer dates, included features and term lengths."
+    },
+    {
+      "id": "C06",
+      "question": "What drives recognised revenue and contribution at the current stage?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "finding": "The ledger reports USD 100,000 revenue and USD 40,000 direct costs. It gives no split between recurring and one-time sales.",
+      "impact": "Reported gross margin is 60%. Contribution per account remains unknown.",
+      "next_test": "Reconcile revenue and direct costs by account and charge type."
+    },
+    {
+      "id": "C07",
+      "question": "Which dated cash and funding constraints affect the next decision?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The ledger contains sales and costs. It contains no unrestricted cash balance or forward commitments.",
+      "impact": "The funding date and cash available for reinvestment are unknown.",
+      "next_test": "Obtain a dated bank reconciliation and monthly cash commitments."
+    },
+    {
+      "id": "C08",
+      "question": "What evidence suggests an advantage can survive replication or switching?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The documents record payments but no reason a customer renewed, switched or stayed.",
+      "impact": "The valuation cannot assume high switching costs.",
+      "next_test": "Ask both customers about alternatives and check their renewal decisions."
+    },
+    {
+      "id": "C09",
+      "question": "Which operational, regulatory or other dependencies could prevent delivery?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "No operating agreements identify Juniper’s hosting or delivery dependencies.",
+      "impact": "The cost or interruption caused by a supplier change is unknown.",
+      "next_test": "Review the main hosting agreement and service commitments to customers."
+    },
+    {
+      "id": "C10",
+      "question": "What observable change would invalidate the independent case or valuation basis?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "There is no supported forecast, cash bridge or priced comparable transaction.",
+      "impact": "A change in renewal assumptions could reverse the valuation case.",
+      "next_test": "Reconcile paid renewals and build a forecast that separates existing and new customers."
+    },
+    {
+      "id": "OB04",
+      "question": "What is the defendable value basis, method and sensitivity at the cut-off date?",
+      "priority": "High",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "The records cover operating sales and product prices. They contain no transaction value or supported cash forecast.",
+      "impact": "Neither a transaction multiple nor a discounted cash-flow range is available.",
+      "next_test": "Source dated enterprise values with comparable revenues and reconcile the forecast cash flows."
+    },
+    {
+      "id": "SA01",
+      "question": "How much contracted recurring revenue is evidenced and reconcilable?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "finding": "Two accounts paid. The ledger gives no signed term, recurring charge or invoice-line split for either.",
+      "impact": "Contracted monthly recurring revenue and ARR are unknown.",
+      "next_test": "Match signed subscriptions to recurring invoice lines, excluding one-time charges and credits."
+    },
+    {
+      "id": "SA02",
+      "question": "What do mature cohort retention and acquisition costs show?",
+      "priority": "Medium",
+      "status": "unknown",
+      "confidence": "unknown",
+      "support": [],
+      "oppose": [],
+      "finding": "Opening cohorts, renewals and acquisition spend are missing.",
+      "impact": "Customer retention and payback cannot be estimated.",
+      "next_test": "Trace both accounts through renewal and match acquisition spend to new accounts."
+    },
+    {
+      "id": "ST04",
+      "question": "Is initial revenue collectible and repeatable beyond the first customers?",
+      "priority": "High",
+      "status": "partial",
+      "confidence": "low",
+      "support": [
+        "E1"
+      ],
+      "oppose": [],
+      "finding": "Two accounts made payments. No renewal record shows a second contract term or how collections change beyond these accounts.",
+      "impact": "The receipts establish initial sales. Their repeatability is still open.",
+      "next_test": "Check subsequent collections and renewal dates against the two signed agreements."
+    }
+  ],
+  "research": [
+    {
+      "id": "R1",
+      "question_id": "RQ1",
+      "status": "partial",
+      "stop_reason": "insufficient_evidence",
+      "attempt_ids": [
+        "A2"
+      ],
+      "evidence_ids": [
+        "E2"
+      ],
+      "gap_ids": [
+        "G4"
+      ],
+      "reason": "The extract confirms the registered name. It contains no share register, IP assignment or signed customer agreement."
+    },
+    {
+      "id": "R2",
+      "question_id": "RQ2",
+      "status": "partial",
+      "stop_reason": "insufficient_evidence",
+      "attempt_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "gap_ids": [
+        "G5"
+      ],
+      "reason": "The ledger identifies two paid accounts and total annual sales and costs. It has no invoice split or contract schedule from which to calculate recurring revenue."
+    },
+    {
+      "id": "R3",
+      "question_id": "RQ3",
+      "status": "partial",
+      "stop_reason": "contradiction",
+      "attempt_ids": [
+        "A3",
+        "A4",
+        "A5"
+      ],
+      "evidence_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "gap_ids": [
+        "G2"
+      ],
+      "reason": "The newsletter copies the USD 40 release. The independent USD 55 offer covers different terms."
+    },
+    {
+      "id": "R4",
+      "question_id": "RQ4",
+      "status": "blocked",
+      "stop_reason": "private_information",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [
+        "G1"
+      ],
+      "reason": "Cash statements and a supported cash-flow forecast are unavailable in this packet."
+    },
+    {
+      "id": "R5",
+      "question_id": "RQ5",
+      "status": "partial",
+      "stop_reason": "insufficient_evidence",
+      "attempt_ids": [
+        "A1"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "gap_ids": [],
+      "reason": "The ledger documents transactions but gives limited evidence of sustained product usage."
+    },
+    {
+      "id": "R6",
+      "question_id": "RQ6",
+      "status": "blocked",
+      "stop_reason": "tool_unavailable",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [],
+      "reason": "Checking employment history requires web access and the packet has no biographies."
+    },
+    {
+      "id": "R7",
+      "question_id": "RQ7",
+      "status": "blocked",
+      "stop_reason": "private_information",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [
+        "G3"
+      ],
+      "reason": "Current cohorts and churn data must come from the company."
+    },
+    {
+      "id": "R8",
+      "question_id": "RQ8",
+      "status": "deferred",
+      "stop_reason": "budget_limit",
+      "attempt_ids": [],
+      "evidence_ids": [],
+      "gap_ids": [],
+      "reason": "All four ordinary reviews were used on the ledger, registration and price dispute. Supplier terms were outside those documents."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "I1",
+      "label": "Reported revenue",
+      "quantity": "recognised_revenue",
+      "value": "100000",
+      "unit": "money",
+      "currency": "USD",
+      "entity": "Juniper Workflows Demo Co",
+      "period": "2025-11-28/2026-11-27",
+      "basis": "observed",
+      "accounting_basis": "management_accrual",
+      "evidence_ids": [
+        "E1"
+      ],
+      "rationale": "Reported in the subscription and cost ledger for the year ended 27 November 2026.",
+      "claim_ids": [
+        "C1"
+      ]
+    },
+    {
+      "id": "I2",
+      "label": "Reported cost of goods sold",
+      "quantity": "cogs",
+      "value": "40000",
+      "unit": "money",
+      "currency": "USD",
+      "entity": "Juniper Workflows Demo Co",
+      "period": "2025-11-28/2026-11-27",
+      "basis": "observed",
+      "accounting_basis": "management_accrual",
+      "evidence_ids": [
+        "E1"
+      ],
+      "rationale": "Reported in the subscription and cost ledger for the year ended 27 November 2026.",
+      "claim_ids": []
+    }
+  ],
+  "metrics": [
+    {
+      "id": "M1",
+      "formula": "gross_margin",
+      "operands": {
+        "revenue": "I1",
+        "cogs": "I2"
+      },
+      "basis": "observed",
+      "status": "calculated",
+      "value": "0.6",
+      "reason": "Reported ledger figures."
+    }
+  ],
+  "valuations": [
+    {
+      "id": "V1",
+      "method": "ev_revenue",
+      "value_basis": "enterprise",
+      "status": "unavailable",
+      "operands": {},
+      "value": null,
+      "rationale": "There is no comparable enterprise transaction price or matched revenue denominator.",
+      "scenario": "standalone",
+      "gap_ids": [
+        "G5",
+        "G6"
+      ]
+    }
+  ],
+  "challenges": [
+    {
+      "id": "Q1",
+      "severity": "High",
+      "status": "unresolved",
+      "route": "evidence",
+      "affected": [
+        "C2",
+        "C05"
+      ],
+      "finding": "Company release and independent price review disagree.",
+      "correction": "Retain both sources and request dated plan inclusions.",
+      "question_ids": [
+        "RQ3"
+      ],
+      "attempt_ids": [
+        "A4"
+      ],
+      "rechecked_ids": [],
+      "gap_ids": [
+        "G2"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "priority": "High",
+      "item": "Reconciled cash statement and valuation driver schedule",
+      "period": "At 27 November 2026 and monthly over the forecast",
+      "why": "The packet does not establish unrestricted cash, affordable reinvestment or a defensible forecast.",
+      "conclusion": "The date Juniper needs funding and the cash flows available for valuation.",
+      "action": "Reconcile the cash balance and forecast drivers, and retest method eligibility.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "C07",
+        "C10",
+        "OB04"
+      ]
+    },
+    {
+      "id": "G2",
+      "priority": "High",
+      "item": "Dated like-for-like subscription offers and tier terms",
+      "period": "Both offers in force at 27 November 2026",
+      "why": "Recorded pricing disagrees and the copied release is one origin.",
+      "conclusion": "Whether USD 40 and USD 55 are comparable entry prices for the same contract.",
+      "action": "Align dates and included features before using pricing in comparables.",
+      "availability": "Either",
+      "affected_factor_ids": [
+        "C05"
+      ]
+    },
+    {
+      "id": "G3",
+      "priority": "Medium",
+      "item": "Dated customer cohorts and churn reconciliation",
+      "period": "From each account’s first invoice through its latest renewal opportunity",
+      "why": "The ledger does not describe renewals or switching.",
+      "conclusion": "Whether customers renew and how much growth must come from acquiring new accounts.",
+      "action": "Test retention and switching behaviour by customer vintage.",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "SA02",
+        "C08"
+      ]
+    },
+    {
+      "id": "G4",
+      "priority": "High",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "C01"
+      ],
+      "item": "Signed customer agreements, software IP assignments and issued-share register",
+      "period": "As at 27 November 2026",
+      "why": "The registry names the company but identifies none of these rights.",
+      "conclusion": "Which entity owns the operating assets, earns the contract receipts and issues the shares.",
+      "action": "Match each agreement and assignment to the registered entity and reconcile the securities."
+    },
+    {
+      "id": "G5",
+      "priority": "High",
+      "availability": "Private",
+      "affected_factor_ids": [
+        "SA01",
+        "C06",
+        "ST04"
+      ],
+      "item": "Subscription terms, invoice lines and credits for the two paying accounts",
+      "period": "The reported year and each contract’s current term",
+      "why": "Annual recognised sales combine charges with unknown recurrence.",
+      "conclusion": "How much contracted revenue can enter the valuation and which sales have been collected or renewed.",
+      "action": "Tie recurring charges to enforceable terms, separate one-time items, and reconcile receipts and direct costs."
+    },
+    {
+      "id": "G6",
+      "priority": "High",
+      "availability": "Public",
+      "affected_factor_ids": [
+        "C10",
+        "OB04"
+      ],
+      "item": "Dated comparable transaction prices and matched company revenue",
+      "period": "Transactions available as at 27 November 2026",
+      "why": "Subscription list prices measure what users pay. They do not establish the enterprise price paid for a business.",
+      "conclusion": "Whether a revenue multiple can support an enterprise valuation.",
+      "action": "Match enterprise value and revenue period, accounting and business mix before calculating a multiple."
+    }
+  ],
+  "decision": {
+    "status": "qualified",
+    "conclusion": "Withhold a valuation range. Two customers paid, but their contract terms and recurring billings are unknown. Total annual revenue cannot serve as contracted recurring revenue.",
+    "limitations": "The five fictional documents cover one accounting year and two paid accounts. Web research and outreach were unavailable.",
+    "strengths": [
+      "Reported revenue of USD 100,000 less USD 40,000 in direct costs gives a 60% gross margin (E1)."
+    ],
+    "risks": [
+      "The public offers give conflicting entry prices. A cash balance, forward costs and comparable transaction prices are also missing."
+    ]
+  },
+  "financial_model": {
+    "currency": "USD",
+    "accounting_basis": "management_accrual"
+  },
+  "competitor_comparisons": [],
+  "research_plan": {
+    "objective": "valuation",
+    "objective_rationale": "Determine whether the signed subscription and cash evidence support a defensible valuation basis.",
+    "stage_rationale": "Dated receipts identify two paying accounts. There is no renewal history.",
+    "stage_evidence_ids": [
+      "E1"
+    ],
+    "limitations": "Only frozen synthetic packet records were reviewed. Web research and outreach were unavailable.",
+    "capabilities": {
+      "web": false,
+      "documents": true,
+      "private_requests": false
+    },
+    "budget": {
+      "max_attempts": 6,
+      "challenge_reserve": 2,
+      "minimum_priority": 5
+    },
+    "exclusions": [],
+    "questions": [
+      {
+        "id": "RQ1",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C01"
+        ],
+        "claim_ids": [],
+        "question": "Which legal entity owns the product, contracts and securities?",
+        "evidence_required": "Dated registration, ownership and entity perimeter matched to the assessed business.",
+        "counter_test": "Check similarly named entities, former names and mismatch between invoices, product and fundraising entity.",
+        "decision_use": "Establish the entity, ownership, and transaction eligibility.",
+        "evidence_route": "provided",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 1
+      },
+      {
+        "id": "RQ2",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "SA01",
+          "C06",
+          "ST04"
+        ],
+        "claim_ids": [
+          "C1"
+        ],
+        "question": "How much contracted recurring revenue is evidenced and reconcilable?",
+        "evidence_required": "Subscription ledger, period and bridge excluding one-offs, bookings and implementation income.",
+        "counter_test": "Trace churn, pauses, reclassifications and annualisation of non-recurring receipts.",
+        "decision_use": "Set the recurring revenue base for valuation and growth.",
+        "evidence_route": "provided",
+        "uncertainty": 3,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ3",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C05"
+        ],
+        "claim_ids": [
+          "C2"
+        ],
+        "question": "Which alternatives compete for the same buyer and budget?",
+        "evidence_required": "Comparable offers and buyer substitution evidence matched by segment, geography, period and unit.",
+        "counter_test": "Look for private or manual substitutes, old price lists and scope mismatches.",
+        "decision_use": "Assess market access, price position and adoption alternatives.",
+        "evidence_route": "provided",
+        "uncertainty": 3,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 2,
+        "min_independent_origins": 1
+      },
+      {
+        "id": "RQ4",
+        "parent_id": "RQ2",
+        "depends_on": [],
+        "factor_ids": [
+          "C07",
+          "C10",
+          "OB04"
+        ],
+        "claim_ids": [],
+        "question": "Which dated cash and funding constraints affect the next decision?",
+        "evidence_required": "Unrestricted cash, commitments, cash movement and timing or a precise request for the missing records.",
+        "counter_test": "Test restricted cash, delayed collections and conditional finance against the same timeline.",
+        "decision_use": "Determine funding needs, liquidity exposure and timing.",
+        "evidence_route": "private",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ5",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C02",
+          "C03"
+        ],
+        "claim_ids": [],
+        "question": "Who has demonstrated demand or willingness to pay for the current offer?",
+        "evidence_required": "Segment-specific demand evidence that distinguishes interest, use, purchase and repeat use.",
+        "counter_test": "Find inactive users, rejected offers, unpaid pilots and alternatives purchasers already use.",
+        "decision_use": "Test demand and reachable customer segments.",
+        "evidence_route": "provided",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 1,
+        "min_origins": 2,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ6",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C04"
+        ],
+        "claim_ids": [],
+        "question": "Who controls delivery and decisions, and what track record is evidenced?",
+        "evidence_required": "Named responsibilities, relevant execution history and decision rights.",
+        "counter_test": "Check contradictory biographies, conflicts and departures that change who can deliver.",
+        "decision_use": "Assess execution, governance and key-person dependencies.",
+        "evidence_route": "public",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ7",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C08",
+          "SA02"
+        ],
+        "claim_ids": [],
+        "question": "What evidence suggests an advantage can survive replication or switching?",
+        "evidence_required": "Customer behaviour, protected rights or operational economics that can be traced to the advantage.",
+        "counter_test": "Identify reproducible features, weak IP coverage, multi-homing and low switching costs.",
+        "decision_use": "Test durability and the persistence of value drivers.",
+        "evidence_route": "private",
+        "uncertainty": 2,
+        "answerability": 0,
+        "estimated_attempts": 1,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      },
+      {
+        "id": "RQ8",
+        "parent_id": null,
+        "depends_on": [],
+        "factor_ids": [
+          "C09"
+        ],
+        "claim_ids": [],
+        "question": "Which supplier or operating agreement could restrict customer delivery?",
+        "evidence_required": "A scoped dependency and compliance record for the entity, geography and actual operations.",
+        "counter_test": "Check scope limits, expired or conditional permissions, and any reliance on an uncommitted third party.",
+        "decision_use": "Identify conditions that could block operations or invalidate the decision.",
+        "evidence_route": "mixed",
+        "uncertainty": 2,
+        "answerability": 2,
+        "estimated_attempts": 2,
+        "min_origins": 1,
+        "min_independent_origins": 0
+      }
+    ]
+  },
+  "research_attempts": [
+    {
+      "id": "A1",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "both",
+      "date": "2026-11-27",
+      "target": "Juniper subscription and cost ledger | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E1"
+      ],
+      "note": "Dated invoices and collection records identify two paid subscription users. The synthetic year to cut-off reports revenue of USD 100,000 and COGS of USD 40,000."
+    },
+    {
+      "id": "A2",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "both",
+      "date": "2026-11-27",
+      "target": "Juniper registration extract | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E2"
+      ],
+      "note": "The registration extract identifies Juniper Workflows Demo Co and the registered name."
+    },
+    {
+      "id": "A3",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "support",
+      "date": "2026-11-27",
+      "target": "Juniper introductory pricing release | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E3"
+      ],
+      "note": "The preserved release gives a USD 40 entry price, without tier scope or offer end date."
+    },
+    {
+      "id": "A4",
+      "channel": "document_review",
+      "phase": "challenge",
+      "intent": "counter",
+      "date": "2026-11-27",
+      "target": "Independent review of entry subscription offers | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E4"
+      ],
+      "note": "The analyst's captured offer lists a USD 55 entry price. The package terms and offer dates differ."
+    },
+    {
+      "id": "A5",
+      "channel": "document_review",
+      "phase": "research",
+      "intent": "support",
+      "date": "2026-11-27",
+      "target": "Reprint of Juniper introductory terms | packet-1",
+      "outcome": "evidence_found",
+      "evidence_ids": [
+        "E5"
+      ],
+      "note": "This reprint quotes the same USD 40 company release verbatim."
+    }
+  ]
+}
