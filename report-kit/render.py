@@ -480,7 +480,53 @@ def structured_html(report, include_operands, *, brief=False):
     return "\n".join(parts)
 
 
-def pdf_bytes(report, *, brief=False):
+def decision_page(report):
+    """Project whole, ordered findings. Never edit numbers or crop sentences."""
+    validate(report)
+    if report["version"] != "1.3":
+        raise ValueError("Decision pages require structured report v1.3")
+    sections = {s["heading"]: s["paragraphs"] for s in report["sections"]}
+    executive = sections["Executive assessment"]
+    if not executive:
+        raise ValueError("Write the decision in the first executive paragraph")
+    risk = sections["Risks and safeguards"]
+    limits = sections["Methodology and limitations"]
+    gaps = sorted(report["missing_information"], key=lambda g: PRIORITIES.index(g["priority"]))
+    priorities = " ".join(f'{g["id"]} · {g["item"]}' for g in gaps[:2])
+    findings = (
+        ("Decision", reader_paragraph(executive[0], "Executive assessment")),
+        ("Strongest support", executive[1] if len(executive) > 1 else "No separate supporting finding supplied."),
+        ("Downside", risk[0] if risk else "Downside remains unquantified."),
+        ("What could change the decision", priorities or "No priority request recorded. Reassess if the assumptions change."),
+        ("Evidence limits", limits[0] if limits else "Research coverage was not specified."),
+    )
+    css = """
+    @page { size: A4; margin: 18mm; }
+    body { margin: 0 auto; max-width: 43rem; color: #17232f; font: 11pt/1.37 "DM Sans",sans-serif; overflow-wrap: anywhere; }
+    header { border-bottom: 2pt solid #28655e; padding-bottom: 9pt; }
+    h1,h2 { font-family: "Space Grotesk",sans-serif; margin: 0; }
+    h1 { font-size: 23pt; line-height: 1.12; margin-top: 4pt; }
+    h2 { color: #225c54; font-size: 13pt; margin-top: 11pt; }
+    p { margin: 3pt 0; }
+    small,footer { font-size: 9.5pt; color: #415366; }
+    footer { margin-top: 12pt; border-top: 1pt solid #92aea9; padding-top: 8pt; }
+    """
+    parts = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
+             '<meta name="viewport" content="width=device-width, initial-scale=1">',
+             f'<title>{esc(report["company"])} | Decision brief</title><style>{css}</style></head><body>',
+             f'<header><small>Decision brief · {esc(report["as_of"])} · Methodology v{esc(report["methodology"]["version"])}</small>',
+             f'<h1>{esc(report["company"])}</h1><p>{esc(report["objective"])}</p></header><main>']
+    parts.extend(f'<section><h2>{heading}</h2><p>{esc(value)}</p></section>' for heading, value in findings)
+    parts.append(f'</main><footer>Selected findings only. Read the full assessment for all {len(report["sources"])} '
+                 f'source records, {len(gaps)} requests, risks and calculations. Match evidence and request IDs there.'
+                 f'<p>{esc(LABEL)}</p></footer></body></html>')
+    # IDs are cross-document locators. Do not generate links to missing page anchors.
+    return publication_html("".join(parts), {**report, "sources": [], "missing_information": []})
+
+
+def pdf_bytes(report, *, brief=False, decision=False):
+    if brief and decision:
+        raise ValueError("Choose a decision page or the detailed summary")
     from weasyprint import CSS, HTML
     from weasyprint.text.fonts import FontConfiguration
     from weasyprint.urls import URLFetcherResponse
@@ -506,8 +552,11 @@ def pdf_bytes(report, *, brief=False):
     fonts = FontConfiguration()
     font_css = CSS(string="".join(rules), font_config=fonts, url_fetcher=fetch_font)
     options = {"pdf_variant": "pdf/ua-1"} if report["version"] == "1.3" else {}
-    document = HTML(string=report_html(report, include_operands=False, brief=brief), url_fetcher=deny_fetch)
+    markup = decision_page(report) if decision else report_html(report, include_operands=False, brief=brief)
+    document = HTML(string=markup, url_fetcher=deny_fetch)
     rendered = document.render(stylesheets=[font_css], font_config=fonts)
+    if decision and len(rendered.pages) != 1:
+        raise ValueError("Decision brief exceeds one page. Shorten the executive findings, leading risk, requests or scope in the source and regenerate. No content was cropped.")
     anchors = {anchor for page in rendered.pages for anchor in page.anchors}
     for page in rendered.pages:
         for kind, target, *_ in page.links:
@@ -560,12 +609,14 @@ def main():
         verify_bundle(report, a.bundle)
     output = report_html(report)
     pdf = pdf_bytes(report) if not a.html_only else None
+    page_html = decision_page(report) if a.brief else None
+    page_pdf = pdf_bytes(report, decision=True) if a.brief and not a.html_only else None
     brief_html = report_html(report, brief=True) if a.brief else None
     brief_pdf = pdf_bytes(report, brief=True) if a.brief and not a.html_only else None
     a.out.mkdir(parents=True,exist_ok=True)
     names = ("assessment.pdf", "assessment.html", "missing-information.csv")
     if a.brief:
-        names += ("decision-brief.html", "decision-brief.pdf")
+        names += ("decision-brief.html", "decision-brief.pdf", "decision-detail.html", "decision-detail.pdf")
     for name in names:
         if (a.out / name).exists() or (a.out / name).is_symlink():
             raise ValueError("Output artifacts already exist; use a fresh output directory")
@@ -574,9 +625,11 @@ def main():
     (a.out/"assessment.html").write_text(output,encoding="utf-8")
     write_missing(report,a.out/"missing-information.csv")
     if brief_html is not None:
-        (a.out/"decision-brief.html").write_text(brief_html, encoding="utf-8")
+        (a.out/"decision-brief.html").write_text(page_html, encoding="utf-8")
+        (a.out/"decision-detail.html").write_text(brief_html, encoding="utf-8")
     if brief_pdf is not None:
-        (a.out/"decision-brief.pdf").write_bytes(brief_pdf)
+        (a.out/"decision-brief.pdf").write_bytes(page_pdf)
+        (a.out/"decision-detail.pdf").write_bytes(brief_pdf)
     print("HTML and missing-information CSV written" if a.html_only else "PDF, HTML and missing-information CSV written")
 if __name__=="__main__":
     main()

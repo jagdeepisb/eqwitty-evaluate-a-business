@@ -42,3 +42,7 @@ Analysis bundle 1.4, financial model 1.2 and structured report 1.3 are unchanged
 ## v2.2.3 licensing patch
 
 No change to bundle 1.4, financial model 1.2 or report 1.3. The new [profile](v2.2.3/README.md) records the scope guide and both licence texts. Standalone work cannot claim release conformance.
+
+## v2.2.4 brief correction
+
+The --brief option produces a single decision page in decision-brief and preserves the previous expanded summary in decision-detail. Consumers needing source anchors should read decision-detail or the complete assessment. Existing JSON formats and financial definitions are unchanged. Keep prior exports and regenerate into a new folder. [Profile](v2.2.4/README.md)

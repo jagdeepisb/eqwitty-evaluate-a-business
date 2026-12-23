@@ -24,7 +24,7 @@ Before publication, review the memo from the perspectives of an investment commi
 
 This publication policy supersedes older instructions below to print commit hashes, bundle hashes or renderer metadata in reader-facing output. The structured report JSON and analytical bundle must still retain the existing contract fields and provenance checks. Historical immutable releases and benchmark artifacts are not rewritten.
 
-For structured exports with sparse evidence, the optional `--brief` output may accompany the complete report. It must retain material limitations, high-priority unknowns, assessed findings and all source and request targets. Do not claim the brief alone is a complete assessment.
+Supply the decision brief with the full assessment. For structured reports, --brief creates a single page, an accompanying detailed summary with all source and request targets, and the complete assessment. Keep them together. Include the recommendation and threshold, best evidence, downside and priority gaps on the page. Write the strongest supported finding first within each section. Check actual PDF pagination. Never remove material limitations to make the brief fit.
 
 ## Portable report-generation kit
 Use the [report kit instructions](report-kit/README.md) and the accompanying schema, renderer and example from the same pinned revision of the `eqwitty-evaluate-a-business` repository to generate an independent PDF and missing-information CSV offline. Verify all pages and source references; if the required fonts or PDF tools are unavailable, explicitly report that PDF generation could not be completed.

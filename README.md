@@ -14,7 +14,7 @@ Use this standard to assess a private company from a pitch deck, financial recor
 
 ## Start an assessment
 
-Give an AI agent the [evaluation prompt](prompts/evaluate.md), the decision you need to make and the company records you have permission to share. Use the commit attached to the latest published release throughout the assessment. Research and evidence review happen before the offline tools validate the inputs, calculate eligible metrics and render the memo.
+Give an AI agent the [evaluation prompt](prompts/evaluate.md), the decision you need to make and the company records you have permission to share. Use an explicitly requested revision or the commit attached to the latest stable release throughout the assessment. Research and evidence review happen before the offline tools validate the inputs, calculate eligible metrics and render the memo.
 
 | Stage | Focus |
 | --- | --- |
@@ -32,7 +32,7 @@ The [complete evaluation prompt](prompts/evaluate.md) is authoritative. For a sh
 
 ```text
 Evaluate the company I identify or describe in my attached
-materials. Use the latest published Eqwitty Open Diligence
+materials. Use my specified revision or the latest stable Eqwitty Open Diligence
 Standard at https://github.com/jagdeepisb/eqwitty-evaluate-a-business/releases/latest.
 Resolve the published tag to its exact source commit, then read
 prompts/evaluate.md and follow its complete instructions from
@@ -45,7 +45,7 @@ Disclose missing access, evidence and unperformed checks.
 - [Monzo: growth, earnings quality and regulatory risk](examples/monzo-fy2026.md). A scoped public-source decision note on a real private banking group, with calculations and a regulatory record. AI-assisted, not independently expert-reviewed.
 - [Alder Workflow: sizing a financing round](examples/financing-decision.md). A fictional worked example of cash runway and dilution.
 
-The [report kit](report-kit/README.md) contains synthetic regression fixtures and instructions for generating reports. These test the software rather than establish investment judgment. The published release archive includes full assessments and decision briefs.
+The [report kit](report-kit/README.md) contains synthetic regression fixtures and instructions for generating reports. These test the software rather than establish investment judgment. Ask for a one-page decision brief, supporting detail and a full assessment. Use the report kit with --brief for all three.
 
 ## Technical reference
 
@@ -58,7 +58,7 @@ The [report kit](report-kit/README.md) contains synthetic regression fixtures an
 | Analytical contract | [Analytical bundle schema](schemas/analysis-bundle-v1.4.json) · [Validator and report bridge](analysis-kit/README.md) |
 | Structured reporting | [Report specification](report-spec.md) · [Offline renderer](report-kit/README.md) |
 | Benchmarks | [Synthetic benchmarks](benchmarks/README.md) · [Cross-agent acceptance rubric](benchmarks/acceptance-rubric.md) |
-| Release | [Release conformance](release/v2.2.3/README.md) · [Compatibility and migration](release/COMPATIBILITY.md) · [Change history](CHANGELOG.md) |
+| Release | [Release conformance](release/v2.2.4/README.md) · [Compatibility and migration](release/COMPATIBILITY.md) · [Change history](CHANGELOG.md) |
 
 ## What has been tested
 

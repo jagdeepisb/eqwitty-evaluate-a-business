@@ -35,7 +35,9 @@ The structured report uses deterministic results from the validated bundle and p
 
 ## Optional decision brief
 
-For a structured report, add `--brief` to generate `decision-brief.html` and, unless `--html-only` is used, `decision-brief.pdf` alongside the unchanged full assessment and CSV. The brief removes exact repeated paragraphs and lower-priority unknown factor rows, and omits the detailed research-attempt table and monthly schedules. It retains the executive conclusion, coverage counts, all assessed and high-priority factors, risks, research limitations, financial summaries, requests and source records. Read it with the full assessment; it is not a substitute for the complete analytical record. No figures or evidence statuses are recalculated. Both structured formats use reader-friendly calculation and financing labels. Exact duplicate paragraphs within a section are omitted; the brief additionally suppresses exact repeats across sections only if their evidence context matches. The release verifier checks the brief PDF's text, links, fonts, page bounds and page count against the full report.
+For structured v1.3 reports add `--brief` to create decision-brief.html and decision-brief.pdf. The PDF must fit exactly one A4 page. HTML-only mode does not verify page count. Keep decision-detail.html and its PDF beside the decision brief. They retain the previous summary, with priority factors, data tables, requests and linked source records. Also supply the full assessment and CSV. No figures are recalculated.
+
+Write the recommendation and decision threshold in the first executive finding, strongest support in the second, and principal downside and scope in their first respective paragraphs. Put the most decision-relevant requests first within each priority. The page selects two requests in stable priority order. Keep each passage concise, cite source IDs in text and preserve qualifications. The complete records remain in the assessment. If the page overflows, revise the source, revalidate and render again. Do not shrink the type, remove material caveats or crop text.
 
 ## Verify the export
 

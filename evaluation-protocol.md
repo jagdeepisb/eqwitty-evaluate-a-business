@@ -38,3 +38,7 @@ Provide a prioritised request list: item, exact required document/metric, period
 ## Execution and publication
 
 The [execution gates](methodology/execution.md) define required records and validation. Use the [evidence rules](methodology/evidence.md), [research playbooks](methodology/research-playbooks.md), [financial guide](financial-analysis/guide.md) and [valuation guide](valuation/guide.md) for their respective requirements. Apply the [mandatory publication rules](report-spec.md#reader-facing-publication-quality-mandatory) to the actual export.
+
+## Decision page and customer evidence
+
+Count reachable audiences, unique active users and actual paying customers separately for the same period and population. Record duplicates, refunds and any unknown conversion. For a bottom-up market estimate, source the eligible buyer count and annual spend per buyer separately. Show attainable penetration as a scenario. Never turn audience reach into demand without conversion evidence. Identify the downside, first funding gap and a testable threshold for changing the decision in the executive finding. See the [brief instructions](report-kit/README.md#optional-decision-brief).

@@ -21,6 +21,6 @@ When sharing content, credit the creators, retain supplied copyright, licence an
 
 Suggested credit for an unchanged copy
 
-> [Eqwitty Open Diligence Standard](https://github.com/jagdeepisb/eqwitty-evaluate-a-business) by Eqwitty Open Diligence Standard and contributors. Copyright © 2026 Eqwitty contributors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Version v2.2.3.
+> [Eqwitty Open Diligence Standard](https://github.com/jagdeepisb/eqwitty-evaluate-a-business) by Eqwitty Open Diligence Standard and contributors. Copyright © 2026 Eqwitty contributors. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Version v2.2.4.
 
 For copies or substantial portions of the software, include the MIT copyright and permission notice. Retain applicable third-party notices with their materials.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.4 | Single-page decision brief
+
+The structured renderer separates the one-page decision from the detailed summary. It rejects overflow before writing files. Evidence, financial calculations and validated report formats remain unchanged. Keep both the summary and the full assessment with the page.
+
 ## 2.2.3 | Licensing and prompt portability
 
 Includes both licence texts, clarifies attribution and adds explicit standalone prompt instructions. Analytical formats are unchanged.
